@@ -1,0 +1,93 @@
+@import "tailwindcss";
+@custom-variant dark (&:where(.dark, .dark *));
+
+@theme {
+  --font-sans: "Cairo", "Tajawal", ui-sans-serif, system-ui, sans-serif;
+  --font-display: "Cairo", "Tajawal", ui-sans-serif, system-ui, sans-serif;
+  --font-mono: "IBM Plex Mono", ui-monospace, SFMono-Regular, monospace;
+
+  --color-navy-950: #060b14;
+  --color-navy-900: #0b1220;
+  --color-navy-850: #0f172a;
+  --color-navy-800: #131d33;
+  --color-navy-700: #1c2a46;
+  --color-gold-500: #d99b26;
+  --color-gold-400: #ebb13f;
+  --color-copper-500: #d97228;
+  --color-copper-600: #c05d18;
+}
+
+@layer base {
+  html {
+    font-family: "Cairo", "Tajawal", sans-serif;
+    direction: rtl;
+    background-color: #060b14;
+    color: #f1f5f9;
+  }
+
+  /* Custom refined dark scrollbar */
+  ::-webkit-scrollbar {
+    width: 8px;
+    height: 8px;
+  }
+  ::-webkit-scrollbar-track {
+    background: #080e1a;
+  }
+  ::-webkit-scrollbar-thumb {
+    background: #1e2d48;
+    border-radius: 4px;
+  }
+  ::-webkit-scrollbar-thumb:hover {
+    background: #2f4368;
+  }
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+/* Crisp Arabic print layout for reports, receipts, and client dossiers */
+@media print {
+  @page {
+    size: A4;
+    margin: 14mm;
+  }
+
+  html,
+  body {
+    background: #ffffff !important;
+    color: #0f172a !important;
+    direction: rtl !important;
+    -webkit-print-color-adjust: exact !important;
+    print-color-adjust: exact !important;
+  }
+
+  .no-print {
+    display: none !important;
+  }
+
+  .print-only {
+    display: block !important;
+  }
+
+  .print-surface {
+    background: #ffffff !important;
+    color: #0f172a !important;
+    border: none !important;
+    box-shadow: none !important;
+  }
+
+  .print-table th,
+  .print-table td {
+    border: 1px solid #cbd5e1 !important;
+    color: #0f172a !important;
+    background: transparent !important;
+    padding: 6px 8px !important;
+    font-size: 11px !important;
+  }
+
+  .print-table th {
+    background: #f1f5f9 !important;
+    font-weight: 700 !important;
+  }
+}

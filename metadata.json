@@ -1,0 +1,6 @@
+{
+  "name": "مكتب المصري للمحاماة – Egyptian Law Office Management",
+  "description": "منظومة متكاملة لإدارة ملفات العملاء، القضايا، تنبيهات الجلسات، المستندات والأرشيف، الحسابات، والتقارير والنسخ الاحتياطي السريع.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

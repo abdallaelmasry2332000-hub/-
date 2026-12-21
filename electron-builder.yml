@@ -1,0 +1,38 @@
+appId: com.elmasry.lawoffice
+productName: ElMasry Law Office
+copyright: "Copyright © مكتب المصري للمحاماة"
+
+directories:
+  output: release
+  buildResources: electron
+
+files:
+  - dist/**/*
+  - electron/main.cjs
+  - electron/preload.cjs
+  - electron/icon.ico
+  - package.json
+
+asar: true
+
+win:
+  target:
+    - target: nsis
+      arch:
+        - x64
+  icon: electron/icon.ico
+  artifactName: ElMasry-Law-Office-FullSetup-${version}.exe
+
+nsis:
+  oneClick: true
+  perMachine: false
+  createDesktopShortcut: true
+  createStartMenuShortcut: true
+  shortcutName: مكتب المصري للمحاماة
+  uninstallDisplayName: مكتب المصري للمحاماة
+  deleteAppDataOnUninstall: false
+  installerIcon: electron/icon.ico
+  uninstallerIcon: electron/icon.ico
+  installerHeaderIcon: electron/icon.ico
+  runAfterFinish: true
+  language: "1025"
