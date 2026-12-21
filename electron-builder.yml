@@ -1,6 +1,7 @@
 appId: com.elmasry.lawoffice
 productName: ElMasry Law Office
 copyright: "Copyright © مكتب المصري للمحاماة"
+publish: null
 
 directories:
   output: release
