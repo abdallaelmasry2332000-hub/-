@@ -20,10 +20,10 @@ jobs:
           node-version: 22
 
       - name: Install dependencies
-        run: npm install --legacy-peer-deps --no-audit --no-fund
+        run: npm install --no-audit --no-fund
 
       - name: Install Electron tooling
-        run: npm install --no-save --legacy-peer-deps --no-audit --no-fund electron electron-builder
+        run: npm install --no-save --no-audit --no-fund electron electron-builder
 
       - name: Build web app
         run: npm run build
