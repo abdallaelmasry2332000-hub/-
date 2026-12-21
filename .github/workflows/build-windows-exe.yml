@@ -17,18 +17,20 @@ jobs:
       - name: Setup Node.js
         uses: actions/setup-node@v4
         with:
-          node-version: 20
+          node-version: 22
 
       - name: Install dependencies
-        run: npm install
+        run: npm install --legacy-peer-deps --no-audit --no-fund
 
       - name: Install Electron tooling
-        run: npm install --no-save electron electron-builder
+        run: npm install --no-save --legacy-peer-deps --no-audit --no-fund electron electron-builder
 
       - name: Build web app
         run: npm run build
 
       - name: Package single Windows FullSetup EXE
+        env:
+          CSC_IDENTITY_AUTO_DISCOVERY: "false"
         run: npx electron-builder --win nsis --config electron-builder.yml
 
       - name: Upload single Setup EXE file
